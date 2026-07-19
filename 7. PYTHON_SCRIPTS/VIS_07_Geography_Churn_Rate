@@ -1,0 +1,45 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("1. DATASET/European_Bank dataset.csv")
+
+# Calculate churn rate by geography
+geo_churn = (
+    df.groupby("Geography")["Exited"]
+      .mean()
+      .sort_values(ascending=False) * 100
+)
+
+# Create figure
+plt.figure(figsize=(8,5))
+
+# Bar chart
+bars = plt.bar(
+    geo_churn.index,
+    geo_churn.values,
+    color=["crimson", "steelblue", "mediumseagreen"]
+)
+
+# Add percentage labels
+for bar in bars:
+    height = bar.get_height()
+    plt.text(
+        bar.get_x() + bar.get_width()/2,
+        height + 0.5,
+        f"{height:.1f}%",
+        ha="center",
+        fontsize=11,
+        fontweight="bold"
+    )
+
+# Labels and title
+plt.title("Customer Churn Rate by Geography", fontsize=15, fontweight="bold")
+plt.xlabel("Country")
+plt.ylabel("Churn Rate (%)")
+
+plt.ylim(0, max(geo_churn.values) + 8)
+plt.grid(axis="y", linestyle="--", alpha=0.4)
+
+plt.tight_layout()
+plt.show()
